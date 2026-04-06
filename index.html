@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TEST</title>
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -12,48 +12,68 @@
         <div class="logo">NAME</div>
         <ul class="nav-links">
             <li><a href="#home">Головна</a></li>
-            <li><a href="#features">Переваги</a></li>
+            <li><a href="#services">Послуги</a></li>
             <li><a href="#contact">Контакти</a></li>
         </ul>
     </nav>
 
     <header id="home">
         <div class="hero-content">
-            <h1>Масштабуйте свій бізнес</h1>
-            <p>Ми створюємо цифрові рішення, які працюють на ваш результат.</p>
-            <button id="openModal" class="btn">Замовити консультацію</button>
+            <h1>Цифрові рішення для бізнесу</h1>
+            <p>Ми робимо складні речі простими та ефективними.</p>
+            <button id="openModal" class="btn">Замовити дзвінок</button>
         </div>
     </header>
 
-    <section id="features">
-        <h2 class="section-title">Чому ми?</h2>
-        <div class="features-grid">
-            <div class="card">
-                <div class="icon">🚀</div>
-                <h3>Швидкість</h3>
-                <p>Запуск проекту в найкоротші терміни без втрати якості.</p>
+    <section id="services">
+        <h2 class="section-title">Наші напрямки</h2>
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-target="dev">Розробка</button>
+                <button class="tab-btn" data-target="design">Дизайн</button>
+                <button class="tab-btn" data-target="marketing">Маркетинг</button>
             </div>
-            <div class="card">
-                <div class="icon">💎</div>
-                <h3>Якість</h3>
-                <p>Використовуємо лише актуальний стек технологій.</p>
-            </div>
-            <div class="card">
-                <div class="icon">🎧</div>
-                <h3>Підтримка</h3>
-                <p>Супровід вашого продукту після релізу 24/7.</p>
+
+            <div class="tabs-content">
+                <div id="dev" class="tab-item active">
+                    <h3>Web-розробка</h3>
+                    <p>Створюємо швидкі та безпечні сайти на сучасному стеку технологій (React, Vue, Node.js).</p>
+                    <ul>
+                        <li>Інтернет-магазини</li>
+                        <li>Корпоративні портали</li>
+                        <li>CRM системи</li>
+                    </ul>
+                </div>
+                <div id="design" class="tab-item">
+                    <h3>UI/UX Дизайн</h3>
+                    <p>Малюємо інтерфейси, якими приємно користуватися. Фокусуємось на зручності користувача.</p>
+                    <ul>
+                        <li>Прототипування</li>
+                        <li>Мобільні додатки</li>
+                        <li>Ребрендинг</li>
+                    </ul>
+                </div>
+                <div id="marketing" class="tab-item">
+                    <h3>SEO та Реклама</h3>
+                    <p>Приводимо цільовий трафік на ваш сайт та допомагаємо конвертувати його в продажі.</p>
+                    <ul>
+                        <li>Контекстна реклама</li>
+                        <li>Пошукова оптимізація</li>
+                        <li>SMM стратегії</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="contact">
-        <h2 class="section-title">Зв'яжіться з нами</h2>
+        <h2 class="section-title">Зворотний зв'язок</h2>
         <div class="contact-container">
             <form id="mainForm">
                 <input type="text" placeholder="Ваше ім'я" required>
                 <input type="email" placeholder="Email" required>
-                <textarea placeholder="Ваше запитання" rows="4"></textarea>
-                <button type="submit" class="btn block-btn">Відправити</button>
+                <textarea placeholder="Ваш запит" rows="4"></textarea>
+                <button type="submit" class="btn block-btn">Надіслати</button>
             </form>
         </div>
     </section>
@@ -61,17 +81,16 @@
     <div id="modalOverlay" class="modal-overlay">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
-            <h2>Залиште заявку</h2>
-            <p>Наш менеджер зателефонує вам протягом 15 хвилин.</p>
+            <h2>Швидкий зв'язок</h2>
             <form id="modalForm">
-                <input type="tel" placeholder="+380 (__) ___-__-__" required>
+                <input type="tel" placeholder="Ваш телефон" required>
                 <button type="submit" class="btn block-btn">Чекаю на дзвінок</button>
             </form>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Всі права захищені | Agency</p>
+        <p>&copy; 2026 Some Agency</p>
     </footer>
 
     <script src="js/script.js"></script>

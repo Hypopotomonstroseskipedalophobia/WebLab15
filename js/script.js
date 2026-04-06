@@ -1,51 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabItems = document.querySelectorAll('.tab-item');
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabButtons.forEach(b => b.classList.remove('active'));
+            tabItems.forEach(item => item.classList.remove('active'));
+
+            btn.classList.add('active');
+            const targetId = btn.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+
     const modal = document.getElementById('modalOverlay');
-    const openModalBtn = document.getElementById('openModal');
-    const closeModalBtn = document.querySelector('.close-modal');
-    const mainForm = document.getElementById('mainForm');
-    const modalForm = document.getElementById('modalForm');
+    const openBtn = document.getElementById('openModal');
+    const closeBtn = document.querySelector('.close-modal');
 
-    // 1. ВІДКРИТТЯ МОДАЛКИ
-    openModalBtn.addEventListener('click', () => {
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden'; // Забороняємо скрол фону
-    });
+    openBtn.onclick = () => modal.style.display = 'block';
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
 
-    // 2. ЗАКРИТТЯ МОДАЛКИ
-    const closeModal = () => {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto'; // Повертаємо скрол
-    };
-
-    closeModalBtn.addEventListener('click', closeModal);
-
-    // Закриття по кліку на темний фон
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            closeModal();
-        }
-    });
-
-    // 3. ОБРОБКА ФОРМ
-    const handleFormSubmit = (e) => {
-        e.preventDefault();
-        alert('Дякуємо! Заявка прийнята. Ми скоро зв’яжемося з вами.');
-        e.target.reset();
-        if (modal.style.display === 'block') closeModal();
-    };
-
-    mainForm.addEventListener('submit', handleFormSubmit);
-    modalForm.addEventListener('submit', handleFormSubmit);
-
-    // 4. ЕФЕКТ НАВІГАЦІЇ
-    window.addEventListener('scroll', () => {
-        const nav = document.querySelector('nav');
-        if (window.scrollY > 100) {
-            nav.style.padding = '0.8rem 8%';
-            nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
-        } else {
-            nav.style.padding = '1.2rem 8%';
-            nav.style.boxShadow = 'none';
-        }
+    document.querySelectorAll('form').forEach(form => {
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            alert('Дані надіслано!');
+            modal.style.display = 'none';
+            form.reset();
+        };
     });
 });
