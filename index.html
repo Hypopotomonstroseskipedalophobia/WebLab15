@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NAME</div>
+        <ul class="nav-links">
+            <li><a href="#home">Головна</a></li>
+            <li><a href="#features">Переваги</a></li>
+            <li><a href="#contact">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <h1>Масштабуйте свій бізнес</h1>
+            <p>Ми створюємо цифрові рішення, які працюють на ваш результат.</p>
+            <button id="openModal" class="btn">Замовити консультацію</button>
+        </div>
+    </header>
+
+    <section id="features">
+        <h2 class="section-title">Чому ми?</h2>
+        <div class="features-grid">
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Швидкість</h3>
+                <p>Запуск проекту в найкоротші терміни без втрати якості.</p>
+            </div>
+            <div class="card">
+                <div class="icon">💎</div>
+                <h3>Якість</h3>
+                <p>Використовуємо лише актуальний стек технологій.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🎧</div>
+                <h3>Підтримка</h3>
+                <p>Супровід вашого продукту після релізу 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Зв'яжіться з нами</h2>
+        <div class="contact-container">
+            <form id="mainForm">
+                <input type="text" placeholder="Ваше ім'я" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Ваше запитання" rows="4"></textarea>
+                <button type="submit" class="btn block-btn">Відправити</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Залиште заявку</h2>
+            <p>Наш менеджер зателефонує вам протягом 15 хвилин.</p>
+            <form id="modalForm">
+                <input type="tel" placeholder="+380 (__) ___-__-__" required>
+                <button type="submit" class="btn block-btn">Чекаю на дзвінок</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Всі права захищені | Agency</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
